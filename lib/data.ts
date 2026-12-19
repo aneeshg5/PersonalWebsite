@@ -481,17 +481,9 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 export const EDUCATION: EducationInfo[] = [
   {
     university: 'University of Illinois Urbana-Champaign',
-    degree: 'Incoming Master of Computer Science',
-    specialization: "Computer Vision Research Under Prof. Saurabh Gupta's AI Lab",
-    period: 'Expected: Dec 2028',
-    gpa: '3.75 / 4.00',
-    logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQU7iClDs1G6d4rEth_g33G0-rbL9f05PvlMw&s'
-  },
-  {
-    university: 'University of Illinois Urbana-Champaign',
     degree: 'B.S. Mathematics & Computer Science',
     specialization: 'Specializing in Agentic AI Engineering, Autonomy, Perception, & Distributed Systems',
-    period: 'Expected: May 2027',
+    period: 'Expected: May 2028',
     gpa: '3.75 / 4.00',
     courses: [
       { id: 'CS 225', name: 'Data Structures' },
