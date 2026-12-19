@@ -195,6 +195,7 @@ function Terminal() {
                 <div className="px-3 py-2 text-white/40 leading-relaxed">
                   Context loaded. Ask me anything about this.{" "}
                   <span className="text-[#D97757]/70">cd ..</span> to exit.
+                  <div className="mt-1">Questions are logged anonymously. Please don&apos;t share personal info.</div>
                 </div>
               </div>
             )

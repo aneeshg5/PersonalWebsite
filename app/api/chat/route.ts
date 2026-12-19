@@ -16,19 +16,28 @@ const ratelimit =
       })
     : null
 
-// Daily question counter: live site only. Stores counts, never question text or IPs.
-// Read it in the Upstash console with: HGETALL chat:questions:daily
-const counterRedis =
+// Chat usage log: live site only. Stores a daily count plus the latest questions, never IPs.
+// Read it in the Upstash console with:
+//   HGETALL chat:questions:daily        questions per day (UTC)
+//   LRANGE chat:questions:log 0 49      50 most recent questions
+const LOG_LIMIT = 1000
+const usageRedis =
   process.env.VERCEL_ENV === 'production' && process.env.UPSTASH_REDIS_REST_URL
     ? Redis.fromEnv()
     : null
 
-async function countQuestion() {
+async function logQuestion(question: string, topic: string | null) {
+  if (!usageRedis) return
   try {
-    const day = new Date().toISOString().slice(0, 10) // UTC
-    await counterRedis?.hincrby('chat:questions:daily', day, 1)
+    const at = new Date().toISOString()
+    await usageRedis
+      .multi()
+      .hincrby('chat:questions:daily', at.slice(0, 10), 1)
+      .lpush('chat:questions:log', { at, topic, question })
+      .ltrim('chat:questions:log', 0, LOG_LIMIT - 1)
+      .exec()
   } catch (err) {
-    console.error('Chat question counter failed:', err)
+    console.error('Chat usage log failed:', err)
   }
 }
 
@@ -159,7 +168,8 @@ export async function POST(req: NextRequest) {
   }
 
   // Runs after the response, so it never slows down or breaks a chat
-  after(countQuestion)
+  const topic = activePath && activePath in DIR_TO_SOURCE ? activePath : null
+  after(() => logQuestion(query, topic))
 
   // 4. Embed query + retrieve context (filtered to active path if known)
   const sourcePrefix = activePath ? DIR_TO_SOURCE[activePath] : undefined
