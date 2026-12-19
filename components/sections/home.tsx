@@ -33,11 +33,12 @@ function useTypewriter(words: string[], typeSpeed = 75, deleteSpeed = 35, pauseD
   return text
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Stat({ value, label, source }: { value: string; label: string; source: string }) {
   return (
     <div className="flex flex-col items-center">
       <p className="text-primary text-3xl font-bold font-mono">{value}</p>
-      <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold mt-1 font-mono">{label}</p>
+      <p className="text-white/70 text-[11px] uppercase tracking-widest font-bold mt-1 font-mono">{label}</p>
+      <p className="text-white/50 text-[11px] tracking-wide mt-0.5 font-mono">{source}</p>
     </div>
   )
 }
@@ -77,7 +78,7 @@ export function Home() {
   return (
     <section
       id="home"
-      className="relative w-full min-h-dvh flex flex-col items-center justify-center pt-20 pb-24 px-6 text-center"
+      className="relative w-full min-h-dvh flex flex-col items-center justify-center pt-28 md:pt-20 pb-24 px-6 text-center"
     >
       {/* Mouse-tracking radial glow */}
       <div
@@ -139,11 +140,11 @@ export function Home() {
           className="flex flex-wrap justify-center gap-6 md:gap-12 mb-12 opacity-0 animate-fade-in-up"
           style={{ animationDelay: "750ms", animationFillMode: "forwards" }}
         >
-          <Stat value="3" label="Internships" />
+          <Stat value="$90K+" label="Test costs saved" source="Brunswick Corporation" />
           <div className="w-px h-10 bg-white/10 hidden md:block self-center"></div>
-          <Stat value="10+" label="Projects" />
+          <Stat value="First Author" label="UIUC Research" source="Prof. Saurabh Gupta" />
           <div className="w-px h-10 bg-white/10 hidden md:block self-center"></div>
-          <Stat value="5k+" label="Users" />
+          <Stat value="1st Place" label="C3 Code Hackathon" source="Surge Shift" />
         </div>
 
         {/* Buttons */}

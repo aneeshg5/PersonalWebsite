@@ -1,4 +1,4 @@
-import { NextRequest } from 'next/server'
+import { NextRequest, after } from 'next/server'
 import OpenAI from 'openai'
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
@@ -15,6 +15,22 @@ const ratelimit =
         analytics: false,
       })
     : null
+
+// Daily question counter: live site only. Stores counts, never question text or IPs.
+// Read it in the Upstash console with: HGETALL chat:questions:daily
+const counterRedis =
+  process.env.VERCEL_ENV === 'production' && process.env.UPSTASH_REDIS_REST_URL
+    ? Redis.fromEnv()
+    : null
+
+async function countQuestion() {
+  try {
+    const day = new Date().toISOString().slice(0, 10) // UTC
+    await counterRedis?.hincrby('chat:questions:daily', day, 1)
+  } catch (err) {
+    console.error('Chat question counter failed:', err)
+  }
+}
 
 // Prompt injection patterns to block
 const INJECTION_PATTERNS = [
@@ -141,6 +157,9 @@ export async function POST(req: NextRequest) {
       status: 400, headers: { 'Content-Type': 'application/json' }
     })
   }
+
+  // Runs after the response, so it never slows down or breaks a chat
+  after(countQuestion)
 
   // 4. Embed query + retrieve context (filtered to active path if known)
   const sourcePrefix = activePath ? DIR_TO_SOURCE[activePath] : undefined

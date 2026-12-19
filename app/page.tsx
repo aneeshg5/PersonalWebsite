@@ -5,9 +5,7 @@ import { Home } from "@/components/sections/home"
 import { Experience } from "@/components/sections/experience"
 import { Research } from "@/components/sections/research"
 import { Portfolio } from "@/components/sections/portfolio"
-import { Skills } from "@/components/sections/skills"
 import { Education } from "@/components/sections/education"
-import { Leadership } from "@/components/sections/leadership"
 import { Contact } from "@/components/sections/contact"
 
 export default function Page() {
@@ -31,13 +29,7 @@ export default function Page() {
           <Portfolio />
         </ScrollFadeWrapper>
         <ScrollFadeWrapper>
-          <Skills />
-        </ScrollFadeWrapper>
-        <ScrollFadeWrapper>
           <Education />
-        </ScrollFadeWrapper>
-        <ScrollFadeWrapper>
-          <Leadership />
         </ScrollFadeWrapper>
       </div>
 

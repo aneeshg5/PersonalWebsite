@@ -84,7 +84,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       {
         title: 'Propeller Selection Tool',
         bullets: [
-          'Engineered physics-informed recommendation tool to serve **400+** boat users and save **$65,000+** in dealer test costs.',
+          'Engineered physics-informed recommendation tool to serve **500+** boat users and save **$90,000+** in dealer test costs.',
           'Trained **ridge regression** models on Savitsky hydrodynamics to predict top speed & fuel economy on **ONNX** runtime.',
           'Deployed **GPT-4o** agent to web-search and enrich **3,000+** boat records missing beam, weight & length for training.',
         ],
@@ -120,7 +120,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     bullets: [
       'Launched **agentic workflow** to generate promo mockups from emails and reduce turnaround from **2 days** to **<60s**.',
       'Architected node-based PDF engine as a **Dockerized** plugin with **AWS ECR** to compose layered artwork for AI agents.',
-      'Built **IMAP IDLE** ingestor with exponential backoff and **PostgreSQL** state machine to handle **2,500+ daily orders**.',
+      'Built **IMAP IDLE** ingestor with exponential backoff and **PostgreSQL** state machine to handle **2,000+ orders**.',
     ],
     tech: ['Python', 'Gemini', 'AWS', 'Docker', 'FastAPI', 'React', 'spaCy', 'PyMuPDF']
   },

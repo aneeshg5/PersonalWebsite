@@ -10,9 +10,7 @@ const NAV_ITEMS = [
   { label: 'Experience', color: '#00C9FF' },
   { label: 'Research',   color: '#A78BFA' },
   { label: 'Projects',   color: '#10B981' },
-  { label: 'Skills',     color: '#F59E0B' },
   { label: 'Education',  color: '#FBBF24' },
-  { label: 'Leadership', color: '#FB7185' },
   { label: 'Contact',    color: '#ffffff' },
 ]
 
