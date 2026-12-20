@@ -36,6 +36,7 @@ const EXTRA_ICONS: Record<string, string> = {
   'Vite':           'https://cdn.simpleicons.org/vite/646CFF',
   'Tailwind CSS':   'https://cdn.simpleicons.org/tailwindcss/06B6D4',
   'Leaflet':        'https://cdn.simpleicons.org/leaflet/199900',
+  'MapLibre':       'https://cdn.simpleicons.org/maplibre/396CB2',
   'OpenStreetMap':  'https://cdn.simpleicons.org/openstreetmap/7EBC6F',
 }
 
