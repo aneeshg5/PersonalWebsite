@@ -4,7 +4,7 @@
 **Categories:** Full-Stack, Optimization, Simulation
 **Stack:** C3 Code (C3 AI Platform), TypeScript, React, Vite, Tailwind CSS, Leaflet, OpenStreetMap
 **Period:** October 2026
-**GitHub:** https://github.com/prahity/c3busapp
+**GitHub:** https://github.com/aneeshg5/SurgeShift
 
 ## Overview
 

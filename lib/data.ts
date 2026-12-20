@@ -214,10 +214,10 @@ export const PROJECTS: ProjectItem[] = [
       'Animates routes on a **Leaflet** map with real stop data.',
     ],
     tech: ['C3 Code', 'TypeScript', 'React', 'Vite', 'Tailwind CSS', 'Leaflet', 'OpenStreetMap'],
-    githubUrl: 'https://github.com/prahity/c3busapp',
+    githubUrl: 'https://github.com/aneeshg5/SurgeShift',
     demoUrl: '#',
     links: [
-      { label: 'GitHub', icon: 'code', url: 'https://github.com/prahity/c3busapp' },
+      { label: 'GitHub', icon: 'code', url: 'https://github.com/aneeshg5/SurgeShift' },
     ],
     updatedAt: 'Oct 2026',
   },
