@@ -188,7 +188,7 @@ export const PROJECTS: ProjectItem[] = [
     award: '1st Place',
     thumbnailBg: '/screenshots/surge-shift-bg.jpg',
     brightThumbnail: true,
-    image: '/screenshots/c3-surge-planning-main.png',
+    image: 'https://raw.githubusercontent.com/aneeshg5/SurgeShift/main/docs/demo.gif',
     images: [
       '/screenshots/c3-surge-planning-main.png',
       '/screenshots/c3-campus-events.png',
