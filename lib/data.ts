@@ -25,6 +25,9 @@ export interface ResearchItem {
   description: string
   links: { label: string; icon: string; url: string }[]
   tech: string[]
+  /** Ongoing work: shows key facts instead of a description. */
+  facts?: { label: string; value: string }[]
+  bullets?: string[]
 }
 
 export interface ProjectItem {
@@ -153,6 +156,23 @@ export const EXPERIENCES: ExperienceItem[] = [
 ]
 
 export const RESEARCH_PROJECTS: ResearchItem[] = [
+  {
+    id: 'res0',
+    institution: 'Computer Vision Researcher @ UIUC',
+    title: 'Undergraduate Research',
+    period: 'Feb 2026 - Present',
+    description: '',
+    facts: [
+      { label: 'Advisor', value: 'Prof. Saurabh Gupta' },
+      { label: 'Area', value: 'Image Segmentation / Zero‑Shot Learning' },
+    ],
+    bullets: [
+      'A **first-author paper**, currently in review.',
+      '**Code** and **results** released alongside the paper.',
+    ],
+    links: [],
+    tech: ['Python', 'PyTorch', 'CUDA'],
+  },
   {
     id: 'res1',
     institution: 'Undergraduate Researcher @ UIUC',

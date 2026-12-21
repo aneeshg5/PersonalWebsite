@@ -90,6 +90,7 @@ export function Research() {
                   </span>
                 </div>
                 <h2 className="text-3xl font-bold text-white mb-4 font-display tracking-tight">{res.title}</h2>
+                {res.description && (
                 <p
                   className="text-white/60 text-sm leading-relaxed mb-6 font-inter"
                   dangerouslySetInnerHTML={{
@@ -99,6 +100,31 @@ export function Research() {
                     ),
                   }}
                 />
+                )}
+                {res.facts && (
+                  <dl className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-2 sm:gap-x-10 pb-5 mb-5 border-b border-white/5">
+                    {res.facts.map((f) => (
+                      <div key={f.label} className="flex items-baseline gap-3 sm:block">
+                        <dt className="font-mono text-[10px] text-white/40 uppercase tracking-widest w-16 shrink-0 sm:w-auto sm:mb-1.5">{f.label}</dt>
+                        <dd className="text-white/80 text-sm font-inter">{f.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {res.bullets && (
+                  <ul className="space-y-2 mb-6">
+                    {res.bullets.map((b, idx) => (
+                      <li
+                        key={idx}
+                        className="relative pl-4 text-sm text-white/70 font-inter leading-relaxed before:absolute before:left-0 before:top-[1px] before:text-accent-purple before:content-['▸']"
+                        dangerouslySetInnerHTML={{
+                          __html: b.replace(/\*\*(.*?)\*\*/g, '<span class="text-accent-purple font-bold">$1</span>'),
+                        }}
+                      />
+                    ))}
+                  </ul>
+                )}
+                {res.links.length > 0 && (
                 <div className="flex flex-wrap gap-4 mb-8">
                   {res.links.map((link, idx) => (
                     <a
@@ -113,6 +139,7 @@ export function Research() {
                     </a>
                   ))}
                 </div>
+                )}
                 <div className="mt-auto pt-6 border-t border-white/5">
                   <div className="flex flex-wrap gap-x-4 gap-y-1.5">
                     {res.tech.map((t) => {

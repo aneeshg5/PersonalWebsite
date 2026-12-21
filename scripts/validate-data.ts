@@ -86,7 +86,7 @@ for (const exp of EXPERIENCES) {
 const researchIcons = extractExtraIcons('components/sections/research.tsx')
 for (const res of RESEARCH_PROJECTS) {
   const where = `RESEARCH_PROJECTS > ${res.id}`
-  if (!res.title || !res.institution || !res.description || !res.tech?.length) {
+  if (!res.title || !res.institution || !(res.description || res.facts?.length) || !res.tech?.length) {
     fail(where, 'missing title/institution/description/tech')
   }
   if (BANNED_PUNCTUATION.test(res.description)) {
