@@ -48,12 +48,7 @@ export function Contact() {
                   onEnter={onPillEnter}
                   onLeave={onPillLeave}
                   onClick={() => {
-                    const a = document.createElement("a")
-                    a.href = "/resume.pdf"
-                    a.download = "Aneesh_Ganti_2028_Resume.pdf"
-                    document.body.appendChild(a)
-                    a.click()
-                    document.body.removeChild(a)
+                    window.open("/resume.pdf", "_blank", "noopener,noreferrer")
                   }}
                 />
                 <HeroButton

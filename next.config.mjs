@@ -6,12 +6,17 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      { source: '/resume', destination: '/resume.pdf', permanent: false },
+    ]
+  },
   async headers() {
     return [
       {
         source: '/resume.pdf',
         headers: [
-          { key: 'Content-Disposition', value: 'attachment; filename="Aneesh_Ganti_2028_Resume.pdf"' },
+          { key: 'Content-Disposition', value: 'inline; filename="Aneesh_Ganti_2028_Resume.pdf"' },
         ],
       },
       {
